@@ -3,6 +3,7 @@ import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
 import { SMPChart } from "@/components/charts/SMPChart";
 import { MarketFlowDiagram } from "@/components/diagrams/MarketFlowDiagram";
+import { RelatedTerms } from "@/components/ui/RelatedTerms";
 import { participants } from "@/data/market-participants";
 
 const accentMap = {
@@ -105,6 +106,11 @@ export default async function MarketPage({
             {tc("sampleDataNotice")}
           </p>
         </div>
+        <RelatedTerms
+          terms={["smp", "cbp", "rec", "ppa"]}
+          locale={loc}
+          label={tc("relatedTerms")}
+        />
       </Section>
     </>
   );

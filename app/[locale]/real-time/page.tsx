@@ -2,6 +2,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
 import { Timeline } from "@/components/ui/Timeline";
+import { RelatedTerms } from "@/components/ui/RelatedTerms";
 import { RealtimePriceChart } from "@/components/charts/RealtimePriceChart";
 import { jejuTimeline } from "@/data/jeju-timeline";
 
@@ -62,6 +63,11 @@ export default async function RealTimePage({
             {tc("sampleDataNotice")}
           </p>
         </div>
+        <RelatedTerms
+          terms={["smp", "imbalance", "vpp", "bess"]}
+          locale={loc}
+          label={tc("relatedTerms")}
+        />
       </Section>
     </>
   );

@@ -2,6 +2,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
 import { VPPParticipationFlow } from "@/components/diagrams/VPPParticipationFlow";
+import { RelatedTerms } from "@/components/ui/RelatedTerms";
 
 export default async function VppPage({
   params,
@@ -11,7 +12,7 @@ export default async function VppPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("vpp");
-
+  const tc = await getTranslations("common");
   const loc = locale as "ko" | "en";
 
   const stepLabels = [
@@ -24,7 +25,6 @@ export default async function VppPage({
     const [label, ...rest] = raw.split(" — ");
     return { label, detail: rest.join(" — ") || "" };
   });
-  void loc;
 
   return (
     <>
@@ -50,16 +50,27 @@ export default async function VppPage({
 
       <Section title={t("aggregatorTitle")}>
         <div className="grid gap-4 md:grid-cols-3">
-          <Card title={t("aggregator1")} accent="cyan">
-            <p className="sr-only">forecast</p>
-          </Card>
-          <Card title={t("aggregator2")} accent="blue">
-            <p className="sr-only">ops</p>
-          </Card>
-          <Card title={t("aggregator3")} accent="solar">
-            <p className="sr-only">settlement</p>
-          </Card>
+          {(
+            [
+              { raw: t("aggregator1"), accent: "cyan" as const },
+              { raw: t("aggregator2"), accent: "blue" as const },
+              { raw: t("aggregator3"), accent: "solar" as const },
+            ]
+          ).map(({ raw, accent }) => {
+            const [label, ...rest] = raw.split(" — ");
+            const detail = rest.join(" — ");
+            return (
+              <Card key={label} title={label} accent={accent}>
+                <p>{detail}</p>
+              </Card>
+            );
+          })}
         </div>
+        <RelatedTerms
+          terms={["vpp", "aggregator", "dr", "bess", "rec", "ppa"]}
+          locale={loc}
+          label={tc("relatedTerms")}
+        />
       </Section>
     </>
   );

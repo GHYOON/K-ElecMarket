@@ -2,6 +2,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
 import { RevenueSimulator } from "@/components/interactive/RevenueSimulator";
+import { RelatedTerms } from "@/components/ui/RelatedTerms";
 
 export default async function RevenuePage({
   params,
@@ -12,6 +13,7 @@ export default async function RevenuePage({
   setRequestLocale(locale);
   const t = await getTranslations("revenue");
   const tc = await getTranslations("common");
+  const loc = locale as "ko" | "en";
 
   return (
     <>
@@ -36,6 +38,11 @@ export default async function RevenuePage({
 
       <Section title={t("simulatorTitle")} lead={tc("sampleDataNotice")}>
         <RevenueSimulator />
+        <RelatedTerms
+          terms={["vpp", "aggregator", "bess", "dr", "rec", "imbalance"]}
+          locale={loc}
+          label={tc("relatedTerms")}
+        />
       </Section>
     </>
   );

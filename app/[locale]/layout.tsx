@@ -1,20 +1,54 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "../globals.css";
 
-export const metadata: Metadata = {
-  title: "K-ElecMarket · 국내 전력시장 & VPP 실시간 수익",
-  description:
-    "국내 전력시장 구조와 VPP가 실시간 시장에서 수익을 내는 방법을 설명하는 교육용 사이트.",
-};
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    return {};
+  }
+  const t = await getTranslations({ locale, namespace: "common" });
+  const th = await getTranslations({ locale, namespace: "home" });
+
+  const title = `${t("siteName")} · ${t("tagline")}`;
+  const description = th("heroSubtitle");
+
+  return {
+    title,
+    description,
+    applicationName: t("siteName"),
+    alternates: {
+      canonical: `/${locale}`,
+      languages: Object.fromEntries(
+        routing.locales.map((l) => [l, `/${l}`]),
+      ),
+    },
+    openGraph: {
+      type: "website",
+      locale,
+      siteName: t("siteName"),
+      title,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
 }
 
 type Props = {
